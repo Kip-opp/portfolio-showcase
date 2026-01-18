@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@layer base {
+  @keyframes slideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
+
+@layer utilities {
+  .animate-slideDown {
+    @apply animate-[slideDown_0.3s_ease-out];
+  }
+  
+  .animate-fadeIn {
+    @apply animate-[fadeIn_0.5s_ease-out];
+  }
+}
+
+/* src/index.css */
+
+/* Base Logo Container */
+.project-logo {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 5rem; /* Large Emoji size */
+  transition: transform 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Hover Effect */
+.group:hover .project-logo {
+  transform: scale(1.1);
+}
+
+/* --- INDIVIDUAL LOGO STYLES --- */
+
+/* AlphaFold: Blue DNA Helix Gradient */
+.logo-alphafold {
+  background: radial-gradient(circle at 30% 30%, #60a5fa, #2563eb);
+  color: white;
+  text-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* TensorFlow: Orange/Yellow Mesh */
+.logo-tensorflow {
+  background: linear-gradient(135deg, #ff9100 0%, #ff6d00 100%);
+  color: #fff3e0;
+}
+.logo-tensorflow::before {
+  content: "T";
+  font-family: sans-serif;
+  font-weight: 900;
+  font-size: 6rem;
+  opacity: 0.8;
+  position: absolute;
+}
+
+/* Gemini: Magical Blue/Purple Sparkle */
+.logo-gemini {
+  background: linear-gradient(135deg, #4285f4 0%, #9c27b0 100%);
+  color: white;
+}
+/* Add a second sparkle */
+.logo-gemini::after {
+  content: "✦";
+  position: absolute;
+  font-size: 3rem;
+  top: 20%;
+  right: 20%;
+  opacity: 0.6;
+  animation: pulse 2s infinite;
+}
+
+/* Kubernetes: Blue Ship Wheel */
+.logo-kubernetes {
+  background: conic-gradient(from 180deg at 50% 50%, #326ce5 0deg, #2856b6 360deg);
+  color: white;
+}
+
+/* Firebase: Amber Flame */
+.logo-firebase {
+  background: linear-gradient(to bottom right, #ffca28, #ff6f00);
+  color: #fff;
+}
+
+/* Chrome: Google Colors */
+.logo-chrome {
+  background: conic-gradient(
+    #ea4335 0deg 120deg, 
+    #34a853 120deg 240deg, 
+    #4285f4 240deg 360deg
+  );
+  position: relative;
+}
+/* White center for Chrome */
+.logo-chrome::after {
+  content: "";
+  position: absolute;
+  width: 40%;
+  height: 40%;
+  background: white;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 10px #fbbc04; /* Yellow ring */
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 0.6; }
+  50% { transform: scale(1.2); opacity: 1; }
+}
